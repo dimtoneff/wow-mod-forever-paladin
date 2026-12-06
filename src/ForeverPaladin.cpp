@@ -25,7 +25,7 @@
  *
  * Seal of Fury: WoW Forever's tanking seal. Paladins learn it at level 10. Each melee hit deals
  * extra Holy damage, like Seal of Righteousness, and with a shield equipped also grants Fury Ward,
- * an absorb worth 50% of that Holy damage. Judging it deals Holy damage and taunts the target for
+ * an absorb worth 100% of that Holy damage. Judging it deals Holy damage and taunts the target for
  * 4 seconds. It's four new spells (90080-90083) that the server gets from spell_dbc and the client
  * from patch-P (tools/build_patch.py); the core's own Judgement script casts Judgement of Fury,
  * because the seal names it in its third effect like every other seal.
@@ -135,7 +135,7 @@ namespace
         uint8 sealOfFuryLevel = 10;
         float sealOfFuryAttackPowerCoefficient = 0.022f;
         float sealOfFurySpellPowerCoefficient = 0.044f;
-        float furyWardPercent = 50.0f;
+        float furyWardPercent = 100.0f;
         float glyphManaPercent = 8.0f;
 
         uint32 blessingDuration = 3600000;
@@ -629,7 +629,7 @@ public:
         config.sealOfFuryLevel                  = uint8(sConfigMgr->GetOption<uint32>("ForeverPaladin.SealOfFury.Level", 10));
         config.sealOfFuryAttackPowerCoefficient = sConfigMgr->GetOption<float>("ForeverPaladin.SealOfFury.AttackPowerCoefficient", 0.022f);
         config.sealOfFurySpellPowerCoefficient  = sConfigMgr->GetOption<float>("ForeverPaladin.SealOfFury.SpellPowerCoefficient", 0.044f);
-        config.furyWardPercent                  = sConfigMgr->GetOption<float>("ForeverPaladin.SealOfFury.WardPercent", 50.0f);
+        config.furyWardPercent                  = sConfigMgr->GetOption<float>("ForeverPaladin.SealOfFury.WardPercent", 100.0f);
         config.glyphManaPercent                 = sConfigMgr->GetOption<float>("ForeverPaladin.SealOfFury.GlyphManaPercent", 8.0f);
 
         config.blessingDuration   = sConfigMgr->GetOption<uint32>("ForeverPaladin.Blessings.Duration", 3600000);

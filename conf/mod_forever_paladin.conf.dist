@@ -161,10 +161,10 @@ ForeverPaladin.SealOfFury.SpellPowerCoefficient = 0.044
 #        Description: Fury Ward absorbs this share of the Holy damage the hit really did. Only
 #                     with a shield equipped. Wards don't stack: a bigger one replaces the
 #                     current one, and every hit keeps it up for 10 more seconds. 0 for none.
-#        Default:     50
+#        Default:     100
 #
 
-ForeverPaladin.SealOfFury.WardPercent = 50
+ForeverPaladin.SealOfFury.WardPercent = 100
 
 #
 #    ForeverPaladin.SealOfFury.GlyphManaPercent

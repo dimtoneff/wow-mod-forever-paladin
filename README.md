@@ -65,7 +65,7 @@ the Protection tab of the spellbook.
   power + 4.4% of Holy spell power). With a 2.6 speed weapon, 4000 attack power and 1200 spell
   power that's 366 per hit.
 - **Fury Ward:** with a **shield equipped**, each of those hits also gives you an absorb worth
-  **50% of the Holy damage it did** (183 in that example). Wards don't stack: a bigger one
+  **100% of the Holy damage it did** (366 in that example). Wards don't stack: a bigger one
   replaces the current one, and every hit keeps it up for 10 more seconds, so fast weapons keep it
   topped up better.
 - **Judgement of Fury:** judging the seal deals Holy damage like Judgement of Righteousness (1 +
@@ -175,7 +175,7 @@ start.
 | `ForeverPaladin.SealOfFury.Enable` | `1` | Master switch. With `0`, paladins lose Seal of Fury at their next login. |
 | `ForeverPaladin.SealOfFury.Level` | `10` | Level at which paladins learn it. |
 | `ForeverPaladin.SealOfFury.AttackPowerCoefficient` / `SpellPowerCoefficient` | `0.022` / `0.044` | Holy damage per hit, per second of weapon speed. |
-| `ForeverPaladin.SealOfFury.WardPercent` | `50` | Fury Ward's share of that Holy damage. `0` for no ward. |
+| `ForeverPaladin.SealOfFury.WardPercent` | `100` | Fury Ward's share of that Holy damage. `0` for no ward. |
 | `ForeverPaladin.SealOfFury.GlyphManaPercent` | `8` | Base mana Glyph of Seal of Fury returns per Judgement, in percent. `0` makes the glyph do nothing. |
 | `ForeverPaladin.Blessings.Duration` | `3600000` | Blessing duration in milliseconds. `0` keeps 10 / 30 minutes. |
 | `ForeverPaladin.Judgements.Duration` | `40000` | Judgement debuff duration in milliseconds. `0` keeps 20 seconds. |
@@ -248,8 +248,9 @@ again on its own output gives the same result. Players who get the new patch sho
 
 - Without the client patch, Holy Strike's button acts as a next-swing attack and shows the old
   NPC tooltip, a flat 75 mana and no cooldown.
-- Playerbots paladins learn Holy Strike and Seal of Fury but don't use them. Their strategies
-  would need actions for them.
+- Playerbots paladins learn Holy Strike and Seal of Fury; mod-playerbots' Protection tank
+  actions use them. Seal of Fury is only for a pure tank that is main or assist tank (bots also
+  running ret, offheal or holy keep Seal of Corruption), and Judgement with it also taunts.
 - Changing `SealOfFury` or `Glyphs` settings and reloading the config affects auras cast after
   the reload; glyphs change at the next login.
 - WoW Forever's per-spec Holy Strike talents aren't included: changing talent trees needs a bigger
@@ -264,8 +265,10 @@ again on its own output gives the same result. Players who get the new patch sho
 - **Holy Strike or Seal of Fury doesn't appear.** Existing paladins get Holy Strike at their next
   login, and it is only taught while `ForeverPaladin.HolyStrike.Enable` is `1` (Seal of Fury:
   `ForeverPaladin.SealOfFury.Enable`, from level `ForeverPaladin.SealOfFury.Level`).
-- **Playerbots paladins don't use Holy Strike or Seal of Fury.** They learn them, but their
-  strategies have no actions for them.
+- **Playerbots paladins don't use Holy Strike or Seal of Fury.** The actions live in
+  mod-playerbots: the bot must run the Protection tank strategy, be main or assist tank and not
+  also run ret, offheal or holy (those keep Seal of Corruption). Judgement taunts only with Seal
+  of Fury active. If the bot never learned the spells, see the entry above.
 
 ## Credits
 
